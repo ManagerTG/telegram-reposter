@@ -3,7 +3,7 @@ builder = "NIXPACKS"
 
 # API Service Configuration
 [deploy.api]
-startCommand = "python -m backend.api.app"
+startCommand = "gunicorn backend.api.app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120"
 healthcheckPath = "/"
 healthcheckTimeout = 300
 restartPolicyType = "ON_FAILURE"

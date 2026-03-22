@@ -667,4 +667,4 @@ if __name__ == '__main__':
     os.makedirs(Config.DATA_DIR, exist_ok=True)
     
     # Start the Flask app
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    app.run(host='0.0.0.0', port=5000)
