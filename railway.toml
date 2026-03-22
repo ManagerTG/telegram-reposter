@@ -1,0 +1,27 @@
+[build]
+builder = "NIXPACKS"
+
+# API Service Configuration
+[deploy.api]
+startCommand = "python -m backend.api.app"
+healthcheckPath = "/"
+healthcheckTimeout = 300
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 10
+
+[[services.api]]
+name = "api"
+servicePort = 5000
+
+[[services.api.ports]]
+port = 5000
+type = "HTTP"
+
+# Worker Service Configuration
+[deploy.worker]
+startCommand = "python backend/run_worker.py"
+restartPolicyType = "ALWAYS"
+restartPolicyMaxRetries = 0
+
+[[services.worker]]
+name = "worker"

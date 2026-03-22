@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: telegram-reposter-backend
+    env: python
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: python -m backend.api.app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11
+      - key: PORT
+        value: 5000
+      - key: SECRET_KEY
+        generateValue: true
+      - key: API_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:///data.db
+      - key: LOG_LEVEL
+        value: INFO
+    disk:
+      name: data
+      mountPath: ./data
+      sizeGB: 1
