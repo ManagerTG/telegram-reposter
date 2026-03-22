@@ -23,6 +23,9 @@ from backend.modules.worker import get_worker
 app = Flask(__name__)
 CORS(app)  # Enable CORS for frontend
 
+# Validate configuration on startup
+Config.validate()
+
 # Initialize database
 init_db()
 
@@ -648,9 +651,22 @@ def serve_frontend(path):
 
 @app.route('/frontend/')
 def serve_frontend_index():
-    """Serve frontend index.html"""
+    """Serve frontend index.html with API endpoint injection"""
     frontend_dir = os.path.join(os.path.dirname(__file__), '../../frontend')
-    return send_from_directory(frontend_dir, 'index.html')
+    index_path = os.path.join(frontend_dir, 'index.html')
+    
+    # Read the HTML file
+    with open(index_path, 'r', encoding='utf-8') as f:
+        html_content = f.read()
+    
+    # Inject API endpoint - use relative path for production
+    # In production, the frontend is served from the same origin as the API
+    api_endpoint = '/api'
+    
+    # Replace the template variable
+    html_content = html_content.replace("{{ api_endpoint|default('') }}", api_endpoint)
+    
+    return html_content
 
 # Error handlers
 @app.errorhandler(404)

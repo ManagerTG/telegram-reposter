@@ -424,6 +424,11 @@
     <!-- Toast Container -->
     <div class="toast-container" id="toastContainer"></div>
 
+    <!-- API Endpoint Configuration (injected by backend) -->
+    <script>
+        window.API_ENDPOINT = "{{ api_endpoint|default('') }}";
+    </script>
+
     <script src="app.js"></script>
 </body>
 </html>

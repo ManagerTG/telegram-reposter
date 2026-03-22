@@ -1,4 +1,5 @@
 import os
+import sys
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -21,6 +22,32 @@ class Config:
     TELETHON_PHONE = os.getenv("TELETHON_PHONE")
     TELETHON_SESSION_STRING = os.getenv("TELETHON_SESSION_STRING")  # StringSession for production
     TELETHON_SESSION_NAME = os.getenv("TELETHON_SESSION_NAME", "telegram_scraper")  # Fallback to file session
+    
+    @classmethod
+    def validate(cls):
+        """Validate required environment variables and provide helpful warnings."""
+        warnings = []
+        
+        # Check Telethon configuration (required for scraping)
+        if not cls.TELETHON_API_ID:
+            warnings.append("⚠️  TELETHON_API_ID is not set. Message scraping will not work.")
+        if not cls.TELETHON_API_HASH:
+            warnings.append("⚠️  TELETHON_API_HASH is not set. Message scraping will not work.")
+        
+        # Check if at least one session method is configured
+        if not cls.TELETHON_SESSION_STRING and not cls.TELETHON_PHONE:
+            warnings.append("⚠️  Neither TELETHON_SESSION_STRING nor TELETHON_PHONE is set. Authorization will be required.")
+        
+        # Print warnings if any
+        if warnings:
+            print("\n" + "="*60)
+            print("Configuration Warnings:")
+            print("="*60)
+            for warning in warnings:
+                print(warning)
+            print("="*60 + "\n")
+        
+        return len(warnings) == 0
     
     # Rate limiting
     DEFAULT_POSTS_PER_HOUR = 20

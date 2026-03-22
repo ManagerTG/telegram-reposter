@@ -2,9 +2,10 @@
 
 class TelegramReposter {
     constructor() {
-        // For production deployment, update this to your Railway API URL
-        // Example: 'https://your-app.railway.app/api'
-        this.apiEndpoint = localStorage.getItem('apiEndpoint') || 'http://localhost:5000/api';
+        // API endpoint configuration
+        // Priority: 1. localStorage (user override), 2. Environment variable (if available), 3. default
+        const envApiEndpoint = window.API_ENDPOINT || ''; // Set by backend template
+        this.apiEndpoint = localStorage.getItem('apiEndpoint') || envApiEndpoint || '/api';
         this.apiKey = localStorage.getItem('apiKey') || '';
         this.currentSection = 'dashboard';
         this.refreshInterval = null;

@@ -1,9 +1,10 @@
 services:
+  # Web Service - API
   - type: web
-    name: telegram-reposter-backend
+    name: telegram-reposter-api
     env: python
     buildCommand: pip install -r backend/requirements.txt
-    startCommand: python -m backend.api.app
+    startCommand: gunicorn backend.api.app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120
     envVars:
       - key: PYTHON_VERSION
         value: 3.11
@@ -14,10 +15,62 @@ services:
       - key: API_KEY
         generateValue: true
       - key: DATABASE_URL
-        value: sqlite:///data.db
+        fromDatabase:
+          name: telegram-reposter-db
+          property: connectionString
       - key: LOG_LEVEL
         value: INFO
+      - key: TELETHON_API_ID
+        sync: false
+      - key: TELETHON_API_HASH
+        sync: false
+      - key: TELETHON_PHONE
+        sync: false
+      - key: TELETHON_SESSION_STRING
+        sync: false
     disk:
       name: data
       mountPath: ./data
       sizeGB: 1
+
+  # Worker Service - Background processing
+  - type: worker
+    name: telegram-reposter-worker
+    env: python
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: python -m backend.run_worker
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11
+      - key: DATABASE_URL
+        fromDatabase:
+          name: telegram-reposter-db
+          property: connectionString
+      - key: LOG_LEVEL
+        value: INFO
+      - key: TELETHON_API_ID
+        sync: false
+      - key: TELETHON_API_HASH
+        sync: false
+      - key: TELETHON_PHONE
+        sync: false
+      - key: TELETHON_SESSION_STRING
+        sync: false
+      - key: WORKER_BASE_DELAY
+        value: 3.0
+      - key: WORKER_MAX_DELAY
+        value: 60.0
+      - key: WORKER_POLL_INTERVAL
+        value: 5.0
+      - key: WORKER_BATCH_SIZE
+        value: 10
+    disk:
+      name: data
+      mountPath: ./data
+      sizeGB: 1
+
+# PostgreSQL Database
+databases:
+  - name: telegram-reposter-db
+    databaseName: telegram_reposter
+    user: telegram_reposter

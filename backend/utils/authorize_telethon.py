@@ -27,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from telethon import TelegramClient
 from telethon.sessions import StringSession
+from telethon.errors import SessionPasswordNeededError
 from backend.config import Config
 
 
@@ -137,7 +138,14 @@ async def authorize_telethon():
         
         # Sign in
         print("\n🔐 Signing in...")
-        await client.sign_in(phone, code)
+        try:
+            await client.sign_in(phone, code)
+        except SessionPasswordNeededError:
+            # 2FA is enabled, ask for password
+            print("\n🔒 Two-factor authentication (2FA) is enabled on your account.")
+            password = input("🔑 Enter your Telegram password (2FA): ")
+            print("\n🔐 Verifying password...")
+            await client.sign_in(password=password)
         
         # Get user info
         me = await client.get_me()
