@@ -23,10 +23,10 @@ from pathlib import Path
 backend_dir = Path(__file__).parent
 sys.path.insert(0, str(backend_dir))
 
-from config import Config
-from modules.worker import BackgroundWorker
-from modules.scraper import MessageScraper
-from utils.logging_config import setup_logging, performance_logger, error_tracker, get_logger
+from backend.config import Config
+from backend.modules.worker import BackgroundWorker
+from backend.modules.scraper import MessageScraper
+from backend.utils.logging_config import setup_logging, performance_logger, error_tracker, get_logger
 
 
 async def main():

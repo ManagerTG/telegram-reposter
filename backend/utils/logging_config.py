@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Optional, Dict, Any
 import json
 
-from config import Config
+from backend.config import Config
 
 
 class JSONFormatter(logging.Formatter):

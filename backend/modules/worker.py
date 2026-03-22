@@ -20,11 +20,11 @@ from enum import Enum
 
 from telethon.errors import FloodWaitError
 
-from config import Config
-from models.base import SessionLocal, QueueItem, Bot, DestinationChannel
-from modules.telegram_client import TelegramClient
-from modules.queue_manager import QueueManager, QueueState
-from utils.logging_config import performance_logger, error_tracker
+from backend.config import Config
+from backend.models.base import SessionLocal, QueueItem, Bot, DestinationChannel
+from backend.modules.telegram_client import TelegramClient
+from backend.modules.queue_manager import QueueManager, QueueState
+from backend.utils.logging_config import performance_logger, error_tracker
 
 logger = logging.getLogger(__name__)
 
@@ -587,7 +587,7 @@ async def main():
     worker = BackgroundWorker()
     
     # Add shutdown hook to close Telethon client
-    from modules.scraper import MessageScraper
+    from backend.modules.scraper import MessageScraper
     scraper = MessageScraper()
     worker.add_shutdown_hook(scraper.close)
     
